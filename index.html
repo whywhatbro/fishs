@@ -5,28 +5,36 @@
 <title>Neon Aquarium — Bể cá của tôi</title>
 <style>
 :root{--bg:#050914;--panel:#101b30;--line:#29415f;--cyan:#00eaff;--pink:#ff4dba;--gold:#ffe45c;--green:#62ffad;--muted:#9bb0ca}
-*{box-sizing:border-box}html,body{overscroll-behavior:none}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#10264a,#050914 65%);color:#eaf6ff;font:14px system-ui,Arial;padding:12px;display:flex;justify-content:center}button,input{font:inherit}button{border:1px solid #3b5879;background:#1a2a44;color:#f4fbff;padding:10px;border-radius:11px;font-weight:700;cursor:pointer}button:active{transform:scale(.97)}button.primary{border-color:#00cfe8;background:#07516a}button.danger{border-color:#a84970;background:#54243c}.app{width:100%;max-width:760px;display:flex;flex-direction:column;gap:10px}.header,.panel,.toolbar{background:#0d182bdf;border:1px solid var(--line);border-radius:15px;padding:11px}.header{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.brand{font-size:17px;font-weight:900;color:var(--cyan);letter-spacing:.5px}.stats{display:flex;gap:12px;flex-wrap:wrap;font-weight:800}.gold{color:var(--gold)}.food{color:var(--green)}.tank{height:min(54vh,440px);min-height:300px;border:2px solid #164b77;border-radius:17px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 0%,#10345a,#06172c 70%,#04101e);box-shadow:inset 0 0 45px #008cff22;touch-action:none;user-select:none;-webkit-user-select:none}canvas{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}.toast{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#07182bea;border:1px solid var(--cyan);border-radius:22px;padding:8px 13px;opacity:0;pointer-events:none;transition:.2s;z-index:5;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}.toast.show{opacity:1}.toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.toolbar button{min-height:44px;padding:7px 3px;font-size:12px;line-height:1.15}.hint{color:var(--muted);font-size:12px;text-align:center}.modal{display:none;position:fixed;inset:0;background:#020711d9;z-index:20;align-items:center;justify-content:center;padding:12px}.modal.open{display:flex}.dialog{width:100%;max-width:650px;max-height:88vh;overflow:auto;background:#0c192d;border:1px solid #2e5278;border-radius:18px;padding:14px;box-shadow:0 15px 60px #000b}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.dialog h2{font-size:18px;margin:0;color:var(--cyan)}.close{padding:6px 11px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tabs button{flex:1;min-width:90px}.tabs button.active{background:#07516a;border-color:var(--cyan)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item{border:1px solid #29415f;border-radius:13px;padding:10px;background:#111f35;display:flex;flex-direction:column;gap:7px;min-width:0}.fish-art{height:64px;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:900;text-shadow:0 0 12px currentColor;white-space:nowrap;overflow:hidden}.item strong{font-size:14px}.muted{color:var(--muted);font-size:12px}.item button{width:100%}.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.fish-list{display:flex;flex-direction:column;gap:8px}.fish-row{display:grid;grid-template-columns:60px 1fr auto;gap:9px;align-items:center;background:#111f35;border:1px solid #29415f;border-radius:12px;padding:8px}.fish-row .fish-art{height:48px;font-size:18px}.fish-row button{padding:8px}.field{width:100%;padding:11px;border-radius:10px;background:#071426;color:white;border:1px solid #34516f}.empty{text-align:center;color:var(--muted);padding:24px}.rank{display:grid;grid-template-columns:35px 1fr auto;gap:8px;padding:10px;border-bottom:1px solid #263b56;align-items:center}.rank:first-child{color:var(--gold)}.notice{background:#122943;border:1px solid #315579;border-radius:10px;padding:10px;color:#c5ddf6;font-size:12px;line-height:1.5}.online{color:var(--green)}@media(max-width:430px){body{padding:7px}.toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}.toolbar button{font-size:11px;min-height:43px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{font-size:12px;gap:8px}.tank{min-height:290px}.fish-row{grid-template-columns:48px 1fr auto}}
+*{box-sizing:border-box}html,body{overscroll-behavior:none}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#10264a,#050914 65%);color:#eaf6ff;font:14px system-ui,Arial;padding:12px;display:flex;justify-content:center}button,input{font:inherit}button{border:1px solid #3b5879;background:#1a2a44;color:#f4fbff;padding:10px;border-radius:11px;font-weight:700;cursor:pointer}button:active{transform:scale(.97)}button.primary{border-color:#00cfe8;background:#07516a}button.danger{border-color:#a84970;background:#54243c}.app{width:100%;max-width:760px;display:flex;flex-direction:column;gap:10px}.header,.panel,.toolbar{background:#0d182bdf;border:1px solid var(--line);border-radius:15px;padding:11px}.header{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.brand{font-size:17px;font-weight:900;color:var(--cyan);letter-spacing:.5px}.stats{display:flex;gap:12px;flex-wrap:wrap;font-weight:800}.gold{color:var(--gold)}.food{color:var(--green)}.tank{height:min(54vh,440px);min-height:300px;border:2px solid #164b77;border-radius:17px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 0%,#10345a,#06172c 70%,#04101e);box-shadow:inset 0 0 45px #008cff22;touch-action:none;user-select:none;-webkit-user-select:none}canvas{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}.toast{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#07182bea;border:1px solid var(--cyan);border-radius:22px;padding:8px 13px;opacity:0;pointer-events:none;transition:.2s;z-index:5;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}.toast.show{opacity:1}.follow-badge{position:absolute;bottom:10px;left:10px;background:#07182be6;border:1px solid var(--pink);color:#ffd6f2;border-radius:14px;padding:5px 10px;font-size:12px;font-weight:700;z-index:5;display:none}.follow-badge.show{display:flex;align-items:center;gap:6px}.toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.toolbar button{min-height:44px;padding:7px 3px;font-size:12px;line-height:1.15}.hint{color:var(--muted);font-size:12px;text-align:center}.modal{display:none;position:fixed;inset:0;background:#020711d9;z-index:20;align-items:center;justify-content:center;padding:12px}.modal.open{display:flex}.dialog{width:100%;max-width:660px;max-height:88vh;overflow:auto;background:#0c192d;border:1px solid #2e5278;border-radius:18px;padding:14px;box-shadow:0 15px 60px #000b}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.dialog h2{font-size:18px;margin:0;color:var(--cyan)}.close{padding:6px 11px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tabs button{flex:1;min-width:90px}.tabs button.active{background:#07516a;border-color:var(--cyan)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item{border:1px solid #29415f;border-radius:13px;padding:10px;background:#111f35;display:flex;flex-direction:column;gap:7px;min-width:0}.fish-art{height:64px;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:900;text-shadow:0 0 12px currentColor;white-space:nowrap;overflow:hidden}.item strong{font-size:14px}.muted{color:var(--muted);font-size:12px}.item button{width:100%}.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.fish-list{display:flex;flex-direction:column;gap:8px}.fish-row{display:grid;grid-template-columns:64px 1fr auto;gap:9px;align-items:center;background:#111f35;border:1px solid #29415f;border-radius:12px;padding:8px}.fish-row .fish-art{height:48px;font-size:18px}.fish-row button{padding:7px 9px;font-size:12px}.fish-actions{display:flex;flex-direction:column;gap:5px}.field{width:100%;padding:11px;border-radius:10px;background:#071426;color:white;border:1px solid #34516f}.empty{text-align:center;color:var(--muted);padding:24px}.notice{background:#122943;border:1px solid #315579;border-radius:10px;padding:10px;color:#c5ddf6;font-size:12px;line-height:1.5}.confirm-box{display:flex;flex-direction:column;gap:14px;padding:6px 0}.confirm-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:430px){body{padding:7px}.toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}.toolbar button{font-size:11px;min-height:43px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{font-size:12px;gap:8px}.tank{min-height:290px}.fish-row{grid-template-columns:52px 1fr auto}}
 </style>
 </head><body><main class="app">
 <header class="header"><div><div class="brand">✦ NEON AQUARIUM</div><div class="muted" id="player-label">Bể cá cá nhân</div></div><div class="stats"><span class="gold">🪙 <b id="coins">250</b></span><span class="food">🍤 <b id="foodCount">20</b></span><span>🐟 <b id="fishCount">0</b>/30</span></div></header>
-<section class="tank" id="tankBox"><div class="toast" id="toast"></div><canvas id="tankCanvas"></canvas></section>
+<section class="tank" id="tankBox"><div class="toast" id="toast"></div><div class="follow-badge" id="followBadge"><span>🔍 Đang cận cảnh</span><button class="close" style="padding:3px 8px;font-size:11px" onclick="toggleFollowFish(followedFishId)">Tắt</button></div><canvas id="tankCanvas"></canvas></section>
 <section class="toolbar"><button onclick="openShop('fish')">🐠 Shop cá</button><button onclick="openShop('food')">🍤 Shop thức ăn</button><button onclick="openSell()">💰 Bán cá</button><button onclick="toggleFeed()" id="feedBtn">🫳 Cho cá ăn</button><button onclick="openInventory()">🎒 Cá của tôi</button><button onclick="openSettings()">⚙️ Cài đặt</button></section>
 <div class="hint" id="hintText">Chạm cá để chọc · Kéo cá mượt mà · Bật cho ăn rồi chạm hoặc vuốt thả mồi</div>
 </main>
 <div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><h2 id="modalTitle">Shop</h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
 <script>
+const DAY_MS=86400000;
 const species=[
-{id:'guppy',name:'Cá Neon Xanh',art:'><(((°>',color:'#42e8ff',price:35,value:22,rarity:'Thường'},
-{id:'goldfish',name:'Cá Hổ Phách',art:'><(((°>',color:'#ffb52e',price:55,value:35,rarity:'Thường'},
-{id:'koi',name:'Cá Hồng Ngọc',art:'><((({°>',color:'#ff668c',price:150,value:100,rarity:'Hiếm'}
+{id:'guppy',name:'Cá Neon Xanh',art:'><(((°>',color:'#42e8ff',price:35,value:22,rarity:'Thường',rarityMult:1},
+{id:'goldfish',name:'Cá Hổ Phách',art:'><(((°>',color:'#ffb52e',price:55,value:35,rarity:'Thường',rarityMult:1},
+{id:'koi',name:'Cá Hồng Ngọc',art:'><((({°>',color:'#ff668c',price:150,value:100,rarity:'Hiếm',rarityMult:1.65},
+{id:'aqua_twin',name:'Cá Lam Song Sắc',art:'><(((*>',color:'#00d8ff',price:220,value:180,rarity:'Siêu hiếm',rarityMult:2.3},
+{id:'prism_seg',name:'Cá Khúc Xạ Đa Sắc',art:'><(((°>',color:'#ff4dba',price:240,value:195,rarity:'Siêu hiếm',rarityMult:2.4},
+{id:'rainbow_fin',name:'Cá Cầu Vồng Neon',art:'><((({°>',color:'#ffe45c',price:280,value:240,rarity:'Rainbow',rarityMult:3.0}
 ];
 const neonPalette=['#42e8ff','#00ff9d','#ff4dba','#ffe45c','#b97aff','#ff7b47','#5caeff','#66ffea','#ff668c','#a8ff5c'];
+const rainbowPalette=['#ff3b6b','#ff9429','#ffe45c','#38ff9c','#00e5ff','#6e7dff','#d45cff'];
 const foods=[
-{id:'basic',name:'Mồi thường',art:'·',price:10,amount:10,exp:1,desc:'Thức ăn cơ bản · +1px/lần ăn'},
-{id:'flake',name:'Mồi dinh dưỡng',art:'✣',price:35,amount:10,exp:2,desc:'2 EXP · +1px/lần ăn'},
-{id:'gold',name:'Mồi vàng',art:'✦',price:90,amount:10,exp:4,desc:'4 EXP · +1px/lần ăn'},
-{id:'plankton',name:'Sinh vật phù du',art:'⁕',price:65,amount:15,exp:2,desc:'15 phần · +1px/lần ăn'},
-{id:'royal',name:'Mồi hoàng gia',art:'◆',price:180,amount:10,exp:7,desc:'7 EXP · +1px/lần ăn'}
+{id:'basic',name:'Mồi thường',art:'·',price:10,amount:10,exp:1,fullGain:25,desc:'Thức ăn cơ bản · +1px · +25% no'},
+{id:'flake',name:'Mồi dinh dưỡng',art:'✣',price:35,amount:10,exp:2,fullGain:25,desc:'2 EXP · +1px · +25% no'},
+{id:'gold',name:'Mồi vàng',art:'✦',price:90,amount:10,exp:4,fullGain:30,desc:'4 EXP · +1px · +30% no'},
+{id:'plankton',name:'Sinh vật phù du',art:'⁕',price:65,amount:15,exp:2,fullGain:20,desc:'15 phần · +1px · +20% no'},
+{id:'royal',name:'Mồi hoàng gia',art:'◆',price:180,amount:10,exp:7,fullGain:35,desc:'7 EXP · +1px · +35% no'}
+];
+const toys=[
+{id:'ball',name:'Quả bóng',art:'🏀',price:50,desc:'Giúp cá hết chán & tăng vui vẻ đến 100% (tối đa 5 bóng)'}
 ];
 const backgrounds=[
 {id:'deep',name:'Đại dương sâu',desc:'Tảo biển xanh rì & luồng sáng đại dương',css:'radial-gradient(ellipse at 50% 0%,#14517b,#06213d 65%,#03101f)'},
@@ -40,14 +48,16 @@ const backgrounds=[
 {id:'ruins',name:'Di tích Atlantis',desc:'Cột đá cổ chìm & dây leo biển',css:'radial-gradient(ellipse at 50% 0%,#2b5c6e,#142e40 65%,#07131d)'}
 ];
 
-const BABY_SIZE=6; // Cá con vừa nở nhỏ nhất, rõ ràng bé hơn cá lớn
-const MAX_EXTRA_SIZE=24; // Cá lớn đạt tới ~30px, chênh lệch rõ rệt với cá con
+const BABY_SIZE=6;
+const MAX_EXTRA_SIZE=24;
+const MAX_BALLS=5;
 
-let state={coins:250,foodCount:20,foodType:'basic',fishes:[],eggs:[],lastSaved:Date.now(),playerName:'Người chơi',playerId:'',background:'deep',feedStyle:'drag'};
-let feedMode=false,pellets=[],bubbles=[],decor=[],particles=[],frame=0,dragFish=null,lastFeedAt=0,lastFeedPos=null,globalChatCooldown=0;
+let state={coins:250,foodCount:20,foodType:'basic',fishes:[],eggs:[],balls:[],lastSaved:Date.now(),playerName:'Người chơi',playerId:'',background:'deep',feedStyle:'drag'};
+let feedMode=false,pellets=[],bubbles=[],decor=[],particles=[],frame=0,dragFish=null,lastFeedAt=0,lastFeedPos=null,globalChatCooldown=0,followedFishId=null;
 const canvas=document.getElementById('tankCanvas'),ctx=canvas.getContext('2d');
 let soundEnabled=true;
 let audioCtx=null;
+
 function ensureAudio(){
   if(!soundEnabled)return null;
   if(!audioCtx){
@@ -127,6 +137,22 @@ function playDropFoodSound(){
   osc.start(now);
   osc.stop(now+0.06);
 }
+function playBallBounceSound(){
+  let ctxA=ensureAudio();
+  if(!ctxA)return;
+  let now=ctxA.currentTime;
+  let osc=ctxA.createOscillator();
+  let gain=ctxA.createGain();
+  osc.type='sine';
+  osc.frequency.setValueAtTime(290,now);
+  osc.frequency.exponentialRampToValueAtTime(640,now+0.07);
+  gain.gain.setValueAtTime(0.08,now);
+  gain.gain.exponentialRampToValueAtTime(0.001,now+0.08);
+  osc.connect(gain);
+  gain.connect(ctxA.destination);
+  osc.start(now);
+  osc.stop(now+0.085);
+}
 function playHatchSound(){
   let ctxA=ensureAudio();
   if(!ctxA)return;
@@ -174,6 +200,16 @@ function pickNeonColor(exclude){
   let pool=neonPalette.filter(c=>c!==exclude);
   return pool[Math.floor(Math.random()*pool.length)]||'#42e8ff';
 }
+function randomSegmentColors(len,mode='multi'){
+  if(mode==='aqua_twin'){
+    const blues=['#38e8ff','#0088ff','#26b7ff','#00b4d8'];
+    let a=blues[Math.floor(Math.random()*blues.length)];
+    let bPool=blues.filter(x=>x!==a);
+    let b=bPool[Math.floor(Math.random()*bPool.length)]||'#0077b6';
+    return Array.from({length:Math.max(1,len)},(_,idx)=>idx<Math.ceil(len/2)?a:b);
+  }
+  return Array.from({length:Math.max(1,len)},()=>neonPalette[Math.floor(Math.random()*neonPalette.length)]);
+}
 function fishSizePx(f){
   let growth=Math.min(MAX_EXTRA_SIZE,Math.max(0,f.growthPx||0));
   return BABY_SIZE+growth;
@@ -187,12 +223,17 @@ function stage(exp,f=null){
 function totalOccupants(){
   return state.fishes.length+(state.eggs?state.eggs.length:0);
 }
+function fishAgeDays(f){
+  let born=typeof f.bornAt==='number'?f.bornAt:Date.now();
+  return Math.max(0,Math.floor((Date.now()-born)/DAY_MS));
+}
 
 function makeFish(type='guppy',exp=0,opts={}){
   let s=fishType(type);
   let isBaby=Boolean(opts.isBaby);
   let color=opts.color||s.color;
   let growthPx=typeof opts.growthPx==='number'?opts.growthPx:(isBaby?0:18);
+  let segColors=Array.isArray(opts.segColors)&&opts.segColors.length?opts.segColors:randomSegmentColors(s.art.length,type);
   return{
     id:Math.random().toString(36).slice(2,10),
     type,
@@ -203,6 +244,13 @@ function makeFish(type='guppy',exp=0,opts={}){
     exp,
     growthPx,
     color,
+    segColors,
+    fullness:typeof opts.fullness==='number'?opts.fullness:20,
+    digesting:Boolean(opts.digesting),
+    joy:typeof opts.joy==='number'?opts.joy:75,
+    playingBall:false,
+    bornAt:typeof opts.bornAt==='number'?opts.bornAt:Date.now(),
+    locked:Boolean(opts.locked),
     panic:0,
     phase:Math.random()*8,
     eat:0,
@@ -213,14 +261,25 @@ function makeFish(type='guppy',exp=0,opts={}){
   };
 }
 
-function makeEgg(type){
-  let s=fishType(type);
-  let color=pickNeonColor(s.color);
+function rollEggSpecies(pickedId){
+  let r=Math.random();
+  if(r<0.07)return 'rainbow_fin';
+  if(r<0.18)return 'aqua_twin';
+  if(r<0.29)return 'prism_seg';
+  return pickedId;
+}
+
+function makeEgg(pickedId){
+  let actualType=rollEggSpecies(pickedId);
+  let s=fishType(actualType);
+  let color=actualType==='aqua_twin'?'#29c7ff':pickNeonColor(s.color);
   return{
     id:Math.random().toString(36).slice(2,10),
-    type,
+    type:actualType,
     name:s.name,
+    rarity:s.rarity,
     color,
+    segColors:randomSegmentColors(s.art.length,actualType),
     x:50+Math.random()*Math.max(80,canvas.width-100),
     y:45+Math.random()*Math.max(70,canvas.height-110),
     vy:(Math.random()-.5)*.25,
@@ -229,40 +288,81 @@ function makeEgg(type){
   };
 }
 
+function makeBall(x=null,y=null){
+  return{
+    id:Math.random().toString(36).slice(2,10),
+    x:x||(60+Math.random()*Math.max(80,canvas.width-120)),
+    y:y||(50+Math.random()*Math.max(70,canvas.height-120)),
+    vx:(Math.random()>.5?1:-1)*(1.2+Math.random()*1.1),
+    vy:(Math.random()-.5)*1.4,
+    r:12,
+    hitCooldown:0
+  };
+}
+
 function stageName(f){return 'Cấp '+(stage(f.exp,f)+1)}
-function save(){state.lastSaved=Date.now();try{localStorage.setItem('neon_aquarium_v3',JSON.stringify(state))}catch(e){}ui();}
+function save(){state.lastSaved=Date.now();try{localStorage.setItem('neon_aquarium_v4',JSON.stringify(state))}catch(e){}ui();}
 function ui(){
   document.getElementById('coins').textContent=state.coins;
   document.getElementById('foodCount').textContent=state.foodCount;
   document.getElementById('fishCount').textContent=totalOccupants();
+  let badge=document.getElementById('followBadge');
+  let target=state.fishes.find(f=>f.id===followedFishId);
+  if(followedFishId && target){
+    badge.classList.add('show');
+    document.getElementById('followBadge').firstChild.textContent='🔍 Đang cận cảnh: '+fishType(target.type).name+' ';
+  }else{
+    followedFishId=null;
+    badge.classList.remove('show');
+  }
 }
 
 function load(){
   try{
-    let raw=localStorage.getItem('neon_aquarium_v3')||localStorage.getItem('neon_aquarium_v2')||localStorage.getItem('neon_ascii_aquarium_v1');
+    let raw=localStorage.getItem('neon_aquarium_v4')||localStorage.getItem('neon_aquarium_v3');
     if(raw){
       let d=JSON.parse(raw);
       state={
         ...state,
         ...d,
+        balls:Array.isArray(d.balls)?d.balls.slice(0,MAX_BALLS).map(b=>({
+          id:b.id||Math.random().toString(36).slice(2,10),
+          x:b.x||120,
+          y:b.y||100,
+          vx:typeof b.vx==='number'?b.vx:1.2,
+          vy:typeof b.vy==='number'?b.vy:-0.5,
+          r:12,
+          hitCooldown:0
+        })):[],
         eggs:Array.isArray(d.eggs)?d.eggs.map(eg=>({
           ...eg,
           type:species.some(sp=>sp.id===eg.type)?eg.type:'guppy',
           color:eg.color||pickNeonColor(),
+          segColors:Array.isArray(eg.segColors)&&eg.segColors.length?eg.segColors:randomSegmentColors(6,eg.type),
           hatchAt:eg.hatchAt||(Date.now()+10000)
         })):[],
-        fishes:Array.isArray(d.fishes)?d.fishes.map(f=>({
-          ...f,
-          type:species.some(sp=>sp.id===f.type)?f.type:'guppy',
-          color:f.color||fishType(f.type).color,
-          growthPx:typeof f.growthPx==='number'?f.growthPx:Math.min(MAX_EXTRA_SIZE,(f.exp||0)*1),
-          phase:f.phase||Math.random()*8,
-          eat:0,
-          sayText:'',
-          sayRotate:false,
-          sayTimer:0,
-          chatCooldown:120+Math.floor(Math.random()*240)
-        })):[]
+        fishes:Array.isArray(d.fishes)?d.fishes.map(f=>{
+          let sp=fishType(f.type);
+          return{
+            ...f,
+            type:species.some(item=>item.id===f.type)?f.type:'guppy',
+            color:f.color||sp.color,
+            segColors:Array.isArray(f.segColors)&&f.segColors.length?f.segColors:randomSegmentColors(sp.art.length,f.type),
+            growthPx:typeof f.growthPx==='number'?f.growthPx:Math.min(MAX_EXTRA_SIZE,(f.exp||0)*1),
+            fullness:typeof f.fullness==='number'?f.fullness:20,
+            digesting:Boolean(f.digesting),
+            joy:typeof f.joy==='number'?f.joy:75,
+            playingBall:Boolean(f.playingBall),
+            bornAt:typeof f.bornAt==='number'?f.bornAt:Date.now(),
+            locked:Boolean(f.locked),
+            phase:f.phase||Math.random()*8,
+            eat:0,
+            sayText:'',
+            sayRotate:false,
+            sayTimer:0,
+            chatCooldown:120+Math.floor(Math.random()*240)
+          };
+        }):[]
       };
       let away=Math.max(0,Math.floor((Date.now()-(d.lastSaved||Date.now()))/1000));
       if(away>180){
@@ -274,9 +374,9 @@ function load(){
   }catch(e){}
   if(!state.fishes.length && !state.eggs.length){
     state.fishes=[
-      makeFish('guppy',10,{growthPx:20}),
-      makeFish('goldfish',12,{growthPx:22}),
-      makeFish('koi',15,{growthPx:24})
+      makeFish('guppy',10,{growthPx:20,fullness:25,joy:80}),
+      makeFish('goldfish',12,{growthPx:22,fullness:20,joy:70}),
+      makeFish('koi',15,{growthPx:24,fullness:15,joy:65})
     ];
   }
   applyBackground();
@@ -290,48 +390,28 @@ function buildDecor(){
   particles=[];
   let bg=state.background;
   if(bg==='deep'){
-    for(let x=18;x<w-15;x+=36){
-      decor.push({kind:'seaweed',x:x+(Math.random()*10-5),height:3+Math.floor(Math.random()*4),phase:Math.random()*6,color:Math.random()>.45?'#21d99a':'#00eaff'});
-    }
+    for(let x=18;x<w-15;x+=36)decor.push({kind:'seaweed',x:x+(Math.random()*10-5),height:3+Math.floor(Math.random()*4),phase:Math.random()*6,color:Math.random()>.45?'#21d99a':'#00eaff'});
     for(let i=0;i<14;i++)particles.push({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*1.5,vy:-.15-Math.random()*.2,color:'rgba(120,235,255,0.35)'});
   }else if(bg==='coral'){
-    for(let x=26;x<w-20;x+=54){
-      decor.push({kind:'coral',x:x+(Math.random()*14-7),scale:.8+Math.random()*.45,phase:Math.random()*6,color:['#ff6b9d','#ff9a44','#ff5277','#c97bff'][Math.floor(Math.random()*4)]});
-    }
-    for(let x=45;x<w-30;x+=95){
-      decor.push({kind:'seaweed',x,height:3,phase:Math.random()*6,color:'#2ef2b8'});
-    }
+    for(let x=26;x<w-20;x+=54)decor.push({kind:'coral',x:x+(Math.random()*14-7),scale:.8+Math.random()*.45,phase:Math.random()*6,color:['#ff6b9d','#ff9a44','#ff5277','#c97bff'][Math.floor(Math.random()*4)]});
+    for(let x=45;x<w-30;x+=95)decor.push({kind:'seaweed',x,height:3,phase:Math.random()*6,color:'#2ef2b8'});
   }else if(bg==='sunset'){
-    for(let x=22;x<w-18;x+=44){
-      decor.push({kind:'seaweed',x,height:3+Math.floor(Math.random()*3),phase:Math.random()*6,color:Math.random()>.5?'#ff7eb3':'#ffbe55'});
-    }
+    for(let x=22;x<w-18;x+=44)decor.push({kind:'seaweed',x,height:3+Math.floor(Math.random()*3),phase:Math.random()*6,color:Math.random()>.5?'#ff7eb3':'#ffbe55'});
     for(let i=0;i<16;i++)particles.push({x:Math.random()*w,y:Math.random()*h,r:1.2+Math.random()*1.8,vy:-.1-Math.random()*.18,color:'rgba(255,205,120,0.4)'});
   }else if(bg==='forest'){
-    for(let x=14;x<w-10;x+=24){
-      decor.push({kind:'seaweed',x:x+(Math.random()*8-4),height:4+Math.floor(Math.random()*4),phase:Math.random()*6,color:['#25e89e','#5cff7a','#18c79c'][Math.floor(Math.random()*3)]});
-    }
+    for(let x=14;x<w-10;x+=24)decor.push({kind:'seaweed',x:x+(Math.random()*8-4),height:4+Math.floor(Math.random()*4),phase:Math.random()*6,color:['#25e89e','#5cff7a','#18c79c'][Math.floor(Math.random()*3)]});
     for(let i=0;i<18;i++)particles.push({x:Math.random()*w,y:Math.random()*h,r:1.5,vy:-.12-Math.random()*.2,color:'rgba(140,255,170,0.55)'});
   }else if(bg==='ice'){
-    for(let x=28;x<w-20;x+=52){
-      decor.push({kind:'crystal',x,h:28+Math.random()*34,w:14+Math.random()*10,color:Math.random()>.5?'#7ce8ff':'#b8f3ff'});
-    }
+    for(let x=28;x<w-20;x+=52)decor.push({kind:'crystal',x,h:28+Math.random()*34,w:14+Math.random()*10,color:Math.random()>.5?'#7ce8ff':'#b8f3ff'});
     for(let i=0;i<20;i++)particles.push({x:Math.random()*w,y:Math.random()*h,r:1.3,vy:.18+Math.random()*.25,color:'rgba(210,248,255,0.55)'});
   }else if(bg==='abyss'){
-    for(let x=30;x<w-20;x+=58){
-      decor.push({kind:'mushroom',x,h:24+Math.random()*22,phase:Math.random()*6,color:['#9d7bff','#00f0ff','#ff59d6'][Math.floor(Math.random()*3)]});
-    }
+    for(let x=30;x<w-20;x+=58)decor.push({kind:'mushroom',x,h:24+Math.random()*22,phase:Math.random()*6,color:['#9d7bff','#00f0ff','#ff59d6'][Math.floor(Math.random()*3)]});
     for(let i=0;i<20;i++)particles.push({x:Math.random()*w,y:Math.random()*h,r:1.4,vy:-.14-Math.random()*.2,color:'rgba(180,140,255,0.5)'});
   }else if(bg==='lagoon'){
-    for(let x=20;x<w-15;x+=32){
-      decor.push({kind:'grass',x,h:26+Math.random()*26,phase:Math.random()*6,color:Math.random()>.4?'#36f5c7':'#6aff9c'});
-    }
-    for(let x=55;x<w-40;x+=110){
-      decor.push({kind:'coral',x,scale:.75,phase:Math.random()*6,color:'#ffe066'});
-    }
+    for(let x=20;x<w-15;x+=32)decor.push({kind:'grass',x,h:26+Math.random()*26,phase:Math.random()*6,color:Math.random()>.4?'#36f5c7':'#6aff9c'});
+    for(let x=55;x<w-40;x+=110)decor.push({kind:'coral',x,scale:.75,phase:Math.random()*6,color:'#ffe066'});
   }else if(bg==='sakura'){
-    for(let x=24;x<w-20;x+=48){
-      decor.push({kind:'coral',x,scale:.85,phase:Math.random()*6,color:Math.random()>.5?'#ff85c0':'#d19cff'});
-    }
+    for(let x=24;x<w-20;x+=48)decor.push({kind:'coral',x,scale:.85,phase:Math.random()*6,color:Math.random()>.5?'#ff85c0':'#d19cff'});
     for(let i=0;i<22;i++)particles.push({x:Math.random()*w,y:Math.random()*h,r:2,vy:.22+Math.random()*.25,vx:.25,color:'rgba(255,180,220,0.65)'});
   }else if(bg==='ruins'){
     for(let x=42;x<w-35;x+=95){
@@ -360,46 +440,225 @@ function resize(){
     eg.x=Math.min(canvas.width-35,Math.max(35,eg.x||100));
     eg.y=Math.min(canvas.height-30,Math.max(30,eg.y||100));
   });
+  (state.balls||[]).forEach(b=>{
+    b.x=Math.min(canvas.width-20,Math.max(20,b.x||100));
+    b.y=Math.min(canvas.height-16,Math.max(20,b.y||100));
+  });
 }
 window.addEventListener('resize',resize);
 
 function openModal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modal').classList.add('open')}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
-function openShop(tab='fish'){let tabs=`<div class="tabs"><button class="${tab==='fish'?'active':''}" onclick="openShop('fish')">🐠 Cá</button><button class="${tab==='food'?'active':''}" onclick="openShop('food')">🍤 Thức ăn</button></div>`;let cards=tab==='fish'?species.map(s=>`<article class="item"><div class="fish-art" style="color:${s.color}">${s.art}</div><strong>${s.name}</strong><span class="muted">${s.rarity} · Trứng nở sau 10s · Bé ~5px</span><span class="gold">Giá mua: 🪙 ${s.price}</span><button onclick="buySpecies('${s.id}')">Mua trứng cá</button></article>`).join(''):foods.map(f=>`<article class="item"><div class="fish-art">${f.art}</div><strong>${f.name}</strong><span class="muted">${f.desc}</span><span class="food">${f.amount} phần · 🪙 ${f.price}</span><button onclick="buyFood('${f.id}')">Mua thức ăn</button></article>`).join('');openModal('🛒 Cửa hàng',tabs+`<div class="grid">${cards}</div>`)}
 
-function buySpecies(id){
-  let s=fishType(id);
+function openShop(tab='fish'){
+  let tabs=`<div class="tabs">
+    <button class="${tab==='fish'?'active':''}" onclick="openShop('fish')">🐠 Cá</button>
+    <button class="${tab==='food'?'active':''}" onclick="openShop('food')">🍤 Thức ăn</button>
+    <button class="${tab==='toy'?'active':''}" onclick="openShop('toy')">🧸 Đồ chơi</button>
+  </div>`;
+  let cards='';
+  if(tab==='fish'){
+    cards=species.slice(0,3).map(s=>`<article class="item"><div class="fish-art" style="color:${s.color}">${s.art}</div><strong>${s.name}</strong><span class="muted">${s.rarity} · Cơ hội nở cá hiếm/rainbow!</span><span class="gold">Giá mua: 🪙 ${s.price}</span><button onclick="buySpecies('${s.id}')">Mua trứng cá</button></article>`).join('');
+  }else if(tab==='food'){
+    cards=foods.map(f=>`<article class="item"><div class="fish-art">${f.art}</div><strong>${f.name}</strong><span class="muted">${f.desc}</span><span class="food">${f.amount} phần · 🪙 ${f.price}</span><button onclick="buyFood('${f.id}')">Mua thức ăn</button></article>`).join('');
+  }else{
+    let ballCount=(state.balls||[]).length;
+    cards=toys.map(t=>`<article class="item"><div class="fish-art">${t.art}</div><strong>${t.name}</strong><span class="muted">${t.desc}</span><span class="gold">Giá mua: 🪙 ${t.price} · Đang có: ${ballCount}/${MAX_BALLS}</span><button onclick="buyToyBall()">Mua quả bóng</button></article>`).join('');
+    if(ballCount>0){
+      cards+=`<article class="item"><div class="fish-art">🗑️</div><strong>Xoá bóng trong bể</strong><span class="muted">Dọn bớt quả bóng đang có trong bể (${ballCount} quả)</span><button class="danger" onclick="removeOneBall()">Xoá 1 quả bóng</button></article>`;
+    }
+  }
+  openModal('🛒 Cửa hàng',tabs+`<div class="grid">${cards}</div>`);
+}
+
+function buySpecies(pickedId){
+  let s=fishType(pickedId);
   if(totalOccupants()>=30)return toast('Bể đã đủ 30 sinh vật/trứng!');
   if(state.coins<s.price)return toast('Không đủ xu!');
   state.coins-=s.price;
   playUiChime(true);
-  let egg=makeEgg(id);
+  let egg=makeEgg(pickedId);
   state.eggs.push(egg);
   save();
-  toast(`Đã thả 1 trứng neon ${s.name} — nở sau 10 giây!`);
+  toast(`Đã thả 1 trứng neon — nở sau 10 giây!`);
   openShop('fish');
 }
 
-function buyFood(id){let f=foods.find(x=>x.id===id);if(state.coins<f.price)return toast('Không đủ xu!');state.coins-=f.price;playUiChime(true);state.foodCount+=f.amount;state.foodType=id;save();toast('Đã mua '+f.name+'!');openShop('food')}
-function sellPrice(f){return Math.round((fishType(f.type).value+(f.growthPx||0)*4+f.exp*3)*(1+stage(f.exp,f)*.08))}
-function openSell(){let html=state.fishes.length?`<div class="notice">Chọn đúng con cá muốn bán. Cá càng lớn & nhiều EXP càng có giá.</div><div class="fish-list" style="margin-top:10px">${state.fishes.map(f=>{let s=fishType(f.type);let sz=Math.round(fishSizePx(f));return `<div class="fish-row"><div class="fish-art" style="color:${f.color||s.color}">${s.art}</div><div><strong>${s.name}</strong><div class="muted">${stageName(f)} · Size ~${sz}px · ${f.exp} EXP</div><b class="gold">🪙 ${sellPrice(f)}</b></div><button class="danger" onclick="sellFish('${f.id}')">Bán</button></div>`}).join('')}</div>`:'<div class="empty">Bể chưa có cá trưởng thành để bán.</div>';openModal('💰 Chọn cá để bán',html)}
-function sellFish(id){if(state.fishes.length<=1 && !(state.eggs&&state.eggs.length))return toast('Hãy giữ lại ít nhất một con cá hoặc quả trứng!');let i=state.fishes.findIndex(f=>f.id===id);if(i<0)return;let f=state.fishes[i],price=sellPrice(f),name=fishType(f.type).name;state.fishes.splice(i,1);state.coins+=price;playUiChime(true);save();toast(`Đã bán ${name}, nhận ${price} xu`);openSell()}
+function buyFood(id){
+  let f=foods.find(x=>x.id===id);
+  if(state.coins<f.price)return toast('Không đủ xu!');
+  state.coins-=f.price;
+  playUiChime(true);
+  state.foodCount+=f.amount;
+  state.foodType=id;
+  save();
+  toast('Đã mua '+f.name+'!');
+  openShop('food');
+}
+
+function buyToyBall(){
+  state.balls=state.balls||[];
+  if(state.balls.length>=MAX_BALLS)return toast(`Chỉ được mua tối đa ${MAX_BALLS} quả bóng!`);
+  if(state.coins<50)return toast('Không đủ 50 xu!');
+  state.coins-=50;
+  playUiChime(true);
+  state.balls.push(makeBall());
+  save();
+  toast(`Đã thả 🏀 quả bóng vào bể (${state.balls.length}/${MAX_BALLS})!`);
+  openShop('toy');
+}
+
+function removeOneBall(){
+  state.balls=state.balls||[];
+  if(!state.balls.length)return toast('Bể không còn quả bóng nào!');
+  state.balls.pop();
+  playUiChime(false);
+  save();
+  toast('Đã xoá 1 quả bóng khỏi bể.');
+  openShop('toy');
+}
+
+function sellPrice(f){
+  let sp=fishType(f.type);
+  let mult=sp.rarityMult||1;
+  return Math.round((sp.value+(f.growthPx||0)*4+f.exp*3)*(1+stage(f.exp,f)*.08)*mult);
+}
+
+function openSell(){
+  let html=state.fishes.length
+    ?`<div class="notice">Chọn cá muốn bán (cá khoá 🔒 không thể bán). Cá hiếm &amp; rainbow có giá cao hơn.</div>
+      <div class="row" style="margin-top:10px"><button class="danger" onclick="confirmSellAll()">🗑️ Bán tất cả (trừ cá khoá)</button></div>
+      <div class="fish-list" style="margin-top:10px">${state.fishes.map(f=>{
+        let s=fishType(f.type);
+        let sz=Math.round(fishSizePx(f));
+        return `<div class="fish-row">
+          <div class="fish-art" style="color:${f.color||s.color}">${s.art}</div>
+          <div>
+            <strong>${s.name}</strong> <span class="muted">[${s.rarity}]</span>${f.locked?' <span>🔒</span>':''}
+            <div class="muted">${stageName(f)} · Size ~${sz}px · ${f.exp} EXP</div>
+            <b class="gold">🪙 ${sellPrice(f)}</b>
+          </div>
+          ${f.locked?'<button disabled style="opacity:.5;cursor:not-allowed">🔒 Đã khoá</button>':`<button class="danger" onclick="sellFish('${f.id}')">Bán</button>`}
+        </div>`;
+      }).join('')}</div>`
+    :'<div class="empty">Bể chưa có cá để bán.</div>';
+  openModal('💰 Bán cá',html);
+}
+
+function sellFish(id){
+  let target=state.fishes.find(f=>f.id===id);
+  if(!target)return;
+  if(target.locked)return toast('Con cá này đang bị khoá, hãy mở khoá trước khi bán!');
+  let unlockedCount=state.fishes.filter(f=>!f.locked).length;
+  if(unlockedCount<=1 && state.fishes.length<=1 && !(state.eggs&&state.eggs.length))return toast('Hãy giữ lại ít nhất một con cá hoặc quả trứng!');
+  let i=state.fishes.findIndex(f=>f.id===id);
+  let f=state.fishes[i],price=sellPrice(f),name=fishType(f.type).name;
+  state.fishes.splice(i,1);
+  if(followedFishId===id)followedFishId=null;
+  state.coins+=price;
+  playUiChime(true);
+  save();
+  toast(`Đã bán ${name}, nhận ${price} xu`);
+  openSell();
+}
+
+function confirmSellAll(){
+  let html=`<div class="confirm-box">
+    <div class="notice" style="font-size:13px">Bạn có chắc chắn muốn bán hết ngoại trừ những con cá đã khoá chứ ?</div>
+    <div class="confirm-btns">
+      <button onclick="openSell()">Huỷ</button>
+      <button class="danger" onclick="executeSellAll()">Xác nhận</button>
+    </div>
+  </div>`;
+  openModal('⚠️ Xác nhận bán tất cả',html);
+}
+
+function executeSellAll(){
+  let kept=[];
+  let gained=0;
+  let soldCount=0;
+  state.fishes.forEach(f=>{
+    if(f.locked){
+      kept.push(f);
+    }else{
+      gained+=sellPrice(f);
+      soldCount++;
+      if(followedFishId===f.id)followedFishId=null;
+    }
+  });
+  if(soldCount===0){
+    toast('Không có con cá nào được bán (tất cả đều đã khoá).');
+    openSell();
+    return;
+  }
+  state.fishes=kept;
+  state.coins+=gained;
+  playUiChime(true);
+  save();
+  toast(`Đã bán ${soldCount} cá, nhận ${gained} xu!`);
+  openSell();
+}
+
+function toggleLockFish(id){
+  let f=state.fishes.find(x=>x.id===id);
+  if(!f)return;
+  f.locked=!f.locked;
+  playUiChime(true);
+  save();
+  toast(f.locked?'Đã khoá cá (không thể bán)':'Đã mở khoá cá');
+  openInventory();
+}
+
+function toggleFollowFish(id){
+  if(followedFishId===id){
+    followedFishId=null;
+    playUiChime(false);
+    ui();
+    toast('Đã tắt chế độ cận cảnh cá.');
+  }else{
+    followedFishId=id;
+    playUiChime(true);
+    closeModal();
+    ui();
+    toast('Đang ghim cận cảnh vào cá (nhấn lại cận cảnh để tắt).');
+  }
+}
 
 function openInventory(){
   let eggRows=(state.eggs||[]).map(eg=>{
     let rem=Math.max(0,Math.ceil((eg.hatchAt-Date.now())/1000));
-    return `<div class="fish-row"><div class="fish-art" style="color:${eg.color}">◈</div><div><strong>Trứng ${eg.name}</strong><div class="muted">Đang ấp neon · Nở sau ${rem}s</div></div><span>🥚</span></div>`;
+    return `<div class="fish-row"><div class="fish-art" style="color:${eg.color}">◈</div><div><strong>Trứng ${eg.name}</strong><div class="muted">${eg.rarity||''} · Nở sau ${rem}s</div></div><span>🥚</span></div>`;
   }).join('');
   let fishRows=state.fishes.map(f=>{
     let s=fishType(f.type);
     let sz=Math.round(fishSizePx(f));
-    return `<div class="fish-row"><div class="fish-art" style="color:${f.color||s.color}">${s.art}</div><div><strong>${s.name}</strong><div class="muted">${stageName(f)} · Size ~${sz}px · ${f.exp} EXP</div></div><span>🐟</span></div>`;
+    let noPct=Math.min(100,Math.round(f.fullness||0));
+    let vuiPct=Math.min(100,Math.max(0,Math.round(f.joy||0)));
+    let ageD=fishAgeDays(f);
+    let statusTxt=f.digesting?' · Đang tiêu hoá (ngừng ăn)':(vuiPct<=25?' · Đang chán (bỏ ăn)':'');
+    let isFollowing=followedFishId===f.id;
+    return `<div class="fish-row">
+      <div class="fish-art" style="color:${f.color||s.color}">${s.art}</div>
+      <div>
+        <strong>${s.name}</strong> <span class="muted">[${s.rarity}]</span>${f.locked?' <span>🔒</span>':''}
+        <div class="muted">${stageName(f)} · Size ~${sz}px · Tuổi: ${ageD} ngày</div>
+        <div class="muted">Độ no: <b>${noPct}%</b> · Vui vẻ: <b>${vuiPct}%</b>${statusTxt}</div>
+      </div>
+      <div class="fish-actions">
+        <button class="${isFollowing?'primary':''}" onclick="toggleFollowFish('${f.id}')">${isFollowing?'⏹️ Bỏ theo dõi':'🔍 Cận cảnh'}</button>
+        <button onclick="toggleLockFish('${f.id}')">${f.locked?'🔓 Mở khoá':'🔒 Khoá'}</button>
+      </div>
+    </div>`;
   }).join('');
   let html=(eggRows+fishRows)||'<div class="empty">Chưa có cá hay trứng.</div>';
-  openModal('🎒 Cá trong bể',`<div class="notice">Đang có ${totalOccupants()}/30 (gồm ${state.fishes.length} cá & ${(state.eggs||[]).length} trứng).</div><div class="fish-list" style="margin-top:10px">${html}</div>`);
+  openModal('🎒 Cá của tôi',`<div class="notice">Đang có ${totalOccupants()}/30 (gồm ${state.fishes.length} cá &amp; ${(state.eggs||[]).length} trứng).</div><div class="fish-list" style="margin-top:10px">${html}</div>`);
 }
 
-function toggleFeed(){feedMode=!feedMode;document.getElementById('feedBtn').classList.toggle('primary',feedMode);toast(feedMode?`Chế độ cho ăn: ${state.feedStyle==='tap'?'chạm để thả':'chạm hoặc vuốt để thả liên tục'}`:'Đã tắt cho ăn')}
+function toggleFeed(){
+  feedMode=!feedMode;
+  document.getElementById('feedBtn').classList.toggle('primary',feedMode);
+  toast(feedMode?`Chế độ cho ăn: ${state.feedStyle==='tap'?'chạm để thả':'chạm hoặc vuốt để thả liên tục'}`:'Đã tắt cho ăn');
+}
 
 function dropFood(x,y){
   if(state.foodCount<=0){
@@ -412,11 +671,12 @@ function dropFood(x,y){
   state.foodCount--;
   playDropFoodSound();
   pellets.push({
-    x:Math.max(10,Math.min(canvas.width-10,x)),
-    y:Math.max(10,Math.min(canvas.height-14,y)),
-    vy:.65+Math.random()*.35,
+    x:Math.max(12,Math.min(canvas.width-12,x)),
+    y:Math.max(12,Math.min(canvas.height-12,y)),
+    vy:.75+Math.random()*.35,
     exp:food.exp,
-    growPx:1, // Mỗi lần ăn lớn thêm 1px
+    fullGain:food.fullGain||25,
+    growPx:1,
     life:0
   });
   ui();
@@ -448,18 +708,10 @@ canvas.addEventListener('pointerdown',e=>{
     hit.panic=18;
     let isBaby=fishSizePx(hit)<=BABY_SIZE+2;
     playFishPokeSound(isBaby);
-    // Cá giật mình thở ra bong bóng
     let dir=hit.vx>=0?1:-1;
     let mouthX=hit.x+dir*(fishSizePx(hit)*0.55);
     for(let k=0;k<3;k++){
-      bubbles.push({
-        x:mouthX+dir*(k*4),
-        y:hit.y+(Math.random()*6-3),
-        r:2.2+Math.random()*2.2,
-        vx:dir*(0.3+Math.random()*0.4),
-        vy:-0.75-Math.random()*0.45,
-        a:1
-      });
+      bubbles.push({x:mouthX+dir*(k*4),y:hit.y+(Math.random()*6-3),r:2.2+Math.random()*2.2,vx:dir*(0.3+Math.random()*0.4),vy:-0.75-Math.random()*0.45,a:1});
     }
     if(hit.sayTimer<=0 && Math.random()<0.45){
       const dragMoods=[{t:':(',r:true},{t:'>:(',r:true},{t:':3',r:true}];
@@ -467,17 +719,9 @@ canvas.addEventListener('pointerdown',e=>{
       fishSay(hit,m.t,m.r,95);
     }
   }else{
-    // Nhấn vào vùng nước bể cá -> tạo bong bóng tại chỗ nhấn
     playBubbleSound(0.9+Math.random()*0.35);
     for(let k=0;k<5;k++){
-      bubbles.push({
-        x:p.x+(Math.random()*16-8),
-        y:p.y+(Math.random()*12-6),
-        r:2+Math.random()*3,
-        vx:(Math.random()-0.5)*0.6,
-        vy:-0.65-Math.random()*0.6,
-        a:0.95
-      });
+      bubbles.push({x:p.x+(Math.random()*16-8),y:p.y+(Math.random()*12-6),r:2+Math.random()*3,vx:(Math.random()-0.5)*0.6,vy:-0.65-Math.random()*0.6,a:0.95});
     }
   }
 });
@@ -569,14 +813,10 @@ function updateEggs(){
     ctx.fill();
     ctx.globalAlpha=1;
 
-    // Vạch vân neon bên trong quả trứng
     ctx.beginPath();
-    ctx.moveTo(-4,-2);
-    ctx.lineTo(0,1);
-    ctx.lineTo(4,-2);
+    ctx.moveTo(-4,-2);ctx.lineTo(0,1);ctx.lineTo(4,-2);
     ctx.stroke();
 
-    // Đếm ngược giây nhỏ phía trên trứng
     let secLeft=Math.max(0,Math.ceil(remMs/1000));
     ctx.shadowBlur=6;
     ctx.font='bold 10px monospace';
@@ -589,24 +829,62 @@ function updateEggs(){
         x:eg.x,
         y:eg.y,
         color:eg.color,
+        segColors:eg.segColors,
         isBaby:true,
-        growthPx:0
+        growthPx:0,
+        fullness:15,
+        joy:80,
+        bornAt:Date.now()
       });
       fishSay(baby,':3',true,110);
       playHatchSound();
       state.fishes.push(baby);
-      for(let j=0;j<6;j++){
-        bubbles.push({x:eg.x+(Math.random()*14-7),y:eg.y+(Math.random()*10-5),a:1});
-      }
-      toast(`${fishType(eg.type).name} con đã nở (~5px)!`);
+      for(let j=0;j<6;j++)bubbles.push({x:eg.x+(Math.random()*14-7),y:eg.y+(Math.random()*10-5),a:1});
+      toast(`${fishType(eg.type).name} (${fishType(eg.type).rarity}) con đã nở!`);
       state.eggs.splice(i,1);
       hatched=true;
     }
   }
-  if(hatched){
-    ui();
-    save();
-  }
+  if(hatched){ui();save();}
+}
+
+function updateBalls(){
+  let balls=state.balls||[];
+  if(!balls.length)return;
+  let bottomY=canvas.height-balls[0].r-4;
+  balls.forEach(b=>{
+    if(b.hitCooldown>0)b.hitCooldown--;
+    b.vy+=0.025;
+    b.x+=b.vx;
+    b.y+=b.vy;
+    b.vx*=0.996;
+    b.vy*=0.996;
+    if(b.x<b.r+6){b.x=b.r+6;b.vx=Math.abs(b.vx)*0.88;}
+    if(b.x>canvas.width-b.r-6){b.x=canvas.width-b.r-6;b.vx=-Math.abs(b.vx)*0.88;}
+    if(b.y<b.r+6){b.y=b.r+6;b.vy=Math.abs(b.vy)*0.88;}
+    if(b.y>bottomY){
+      b.y=bottomY;
+      b.vy=-Math.abs(b.vy)*0.78;
+      if(Math.abs(b.vy)<0.35)b.vy=0;
+    }
+
+    ctx.save();
+    ctx.translate(b.x,b.y);
+    ctx.fillStyle='#ff7a1a';
+    ctx.strokeStyle='#ffd480';
+    ctx.shadowColor='#ff8c24';
+    ctx.shadowBlur=10;
+    ctx.lineWidth=1.8;
+    ctx.beginPath();
+    ctx.arc(0,0,b.r,0,Math.PI*2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-b.r,0);ctx.lineTo(b.r,0);
+    ctx.moveTo(0,-b.r);ctx.lineTo(0,b.r);
+    ctx.stroke();
+    ctx.restore();
+  });
 }
 
 function updateFishSocial(){
@@ -646,21 +924,6 @@ function updateFishSocial(){
       }
     }
   }
-
-  let candidate=fishes[Math.floor(Math.random()*fishes.length)];
-  if(candidate.chatCooldown<=0 && candidate.sayTimer<=0 && Math.random()<0.008){
-    const moods=[
-      {t:':)',r:true},
-      {t:':3',r:true},
-      {t:':(',r:true},
-      {t:'>:(',r:true},
-      {t:'Hi!',r:false}
-    ];
-    let pick=moods[Math.floor(Math.random()*moods.length)];
-    fishSay(candidate,pick.t,pick.r,100);
-    candidate.chatCooldown=480+Math.floor(Math.random()*320);
-    globalChatCooldown=260;
-  }
 }
 
 function drawDecor(){
@@ -695,75 +958,18 @@ function drawDecor(){
         ctx.fillText(i%2?' )':' (',d.x+sway,h-8-i*14);
       }
     }else if(d.kind==='coral'){
-      ctx.save();
-      ctx.translate(d.x,h-6);
-      ctx.scale(d.scale,d.scale);
-      ctx.strokeStyle=d.color;
-      ctx.shadowColor=d.color;
-      ctx.shadowBlur=10;
-      ctx.lineWidth=3;
-      ctx.lineCap='round';
+      ctx.save();ctx.translate(d.x,h-6);ctx.scale(d.scale,d.scale);ctx.strokeStyle=d.color;ctx.shadowColor=d.color;ctx.shadowBlur=10;ctx.lineWidth=3;ctx.lineCap='round';
       let sway=Math.sin(frame*.025+d.phase)*2;
-      ctx.beginPath();
-      ctx.moveTo(0,0);ctx.lineTo(sway,-24);
-      ctx.moveTo(sway*0.5,-11);ctx.lineTo(-12+sway,-22);
-      ctx.moveTo(sway*0.6,-14);ctx.lineTo(12+sway,-25);
-      ctx.moveTo(-6+sway*0.8,-17);ctx.lineTo(-16+sway,-30);
-      ctx.moveTo(7+sway*0.8,-19);ctx.lineTo(16+sway,-32);
-      ctx.stroke();
-      ctx.restore();
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(sway,-24);ctx.moveTo(sway*0.5,-11);ctx.lineTo(-12+sway,-22);ctx.moveTo(sway*0.6,-14);ctx.lineTo(12+sway,-25);ctx.moveTo(-6+sway*0.8,-17);ctx.lineTo(-16+sway,-30);ctx.moveTo(7+sway*0.8,-19);ctx.lineTo(16+sway,-32);ctx.stroke();ctx.restore();
     }else if(d.kind==='crystal'){
-      ctx.save();
-      ctx.fillStyle=d.color;
-      ctx.shadowColor=d.color;
-      ctx.shadowBlur=10;
-      ctx.globalAlpha=0.55;
-      ctx.beginPath();
-      ctx.moveTo(d.x-d.w/2,h-4);
-      ctx.lineTo(d.x,h-d.h);
-      ctx.lineTo(d.x+d.w/2,h-4);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
+      ctx.save();ctx.fillStyle=d.color;ctx.shadowColor=d.color;ctx.shadowBlur=10;ctx.globalAlpha=0.55;ctx.beginPath();ctx.moveTo(d.x-d.w/2,h-4);ctx.lineTo(d.x,h-d.h);ctx.lineTo(d.x+d.w/2,h-4);ctx.closePath();ctx.fill();ctx.restore();
     }else if(d.kind==='mushroom'){
-      ctx.save();
-      let sway=Math.sin(frame*.03+d.phase)*2;
-      ctx.strokeStyle='#88a0c8';
-      ctx.lineWidth=2.5;
-      ctx.beginPath();
-      ctx.moveTo(d.x,h-4);
-      ctx.lineTo(d.x+sway,h-d.h);
-      ctx.stroke();
-      ctx.fillStyle=d.color;
-      ctx.shadowColor=d.color;
-      ctx.shadowBlur=12;
-      ctx.beginPath();
-      ctx.arc(d.x+sway,h-d.h,11,Math.PI,0);
-      ctx.fill();
-      ctx.restore();
+      ctx.save();let sway=Math.sin(frame*.03+d.phase)*2;ctx.strokeStyle='#88a0c8';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(d.x,h-4);ctx.lineTo(d.x+sway,h-d.h);ctx.stroke();ctx.fillStyle=d.color;ctx.shadowColor=d.color;ctx.shadowBlur=12;ctx.beginPath();ctx.arc(d.x+sway,h-d.h,11,Math.PI,0);ctx.fill();ctx.restore();
     }else if(d.kind==='grass'){
-      ctx.save();
-      ctx.strokeStyle=d.color;
-      ctx.shadowColor=d.color;
-      ctx.shadowBlur=7;
-      ctx.lineWidth=2;
-      for(let b=-1;b<=1;b++){
-        let sway=Math.sin(frame*.04+d.phase+b)*6;
-        ctx.beginPath();
-        ctx.moveTo(d.x+b*4,h-4);
-        ctx.quadraticCurveTo(d.x+b*6+sway*0.5,h-d.h*0.5,d.x+b*8+sway,h-d.h);
-        ctx.stroke();
-      }
-      ctx.restore();
+      ctx.save();ctx.strokeStyle=d.color;ctx.shadowColor=d.color;ctx.shadowBlur=7;ctx.lineWidth=2;
+      for(let b=-1;b<=1;b++){let sway=Math.sin(frame*.04+d.phase+b)*6;ctx.beginPath();ctx.moveTo(d.x+b*4,h-4);ctx.quadraticCurveTo(d.x+b*6+sway*0.5,h-d.h*0.5,d.x+b*8+sway,h-d.h);ctx.stroke();}ctx.restore();
     }else if(d.kind==='pillar'){
-      ctx.save();
-      ctx.fillStyle='rgba(130,175,195,0.22)';
-      ctx.strokeStyle='rgba(150,210,230,0.35)';
-      ctx.lineWidth=1.5;
-      ctx.fillRect(d.x-10,h-d.h,20,d.h-4);
-      ctx.strokeRect(d.x-10,h-d.h,20,d.h-4);
-      ctx.fillRect(d.x-13,h-d.h-4,26,5);
-      ctx.restore();
+      ctx.save();ctx.fillStyle='rgba(130,175,195,0.22)';ctx.strokeStyle='rgba(150,210,230,0.35)';ctx.lineWidth=1.5;ctx.fillRect(d.x-10,h-d.h,20,d.h-4);ctx.strokeRect(d.x-10,h-d.h,20,d.h-4);ctx.fillRect(d.x-13,h-d.h-4,26,5);ctx.restore();
     }
   });
   ctx.shadowBlur=0;
@@ -780,12 +986,8 @@ function drawSpeech(f,color){
   ctx.shadowBlur=10;
   ctx.textAlign='center';
   ctx.textBaseline='middle';
-  if(f.sayRotate){
-    ctx.rotate(Math.PI/2);
-    ctx.font='bold 14px monospace';
-  }else{
-    ctx.font='bold 12px monospace';
-  }
+  if(f.sayRotate){ctx.rotate(Math.PI/2);ctx.font='bold 14px monospace';}
+  else{ctx.font='bold 12px monospace';}
   ctx.fillText(f.sayText,0,0);
   ctx.restore();
 }
@@ -796,7 +998,7 @@ function openSettings(){
   <button class="${soundEnabled?'primary':''}" style="width:100%" onclick="toggleSound()">${soundEnabled?'🔊 Âm thanh: Đang bật (nhấn để tắt)':'🔇 Âm thanh: Đang tắt (nhấn để bật)'}</button>
   <h3>Cách thả thức ăn</h3>
   <div class="tabs">
-    <button class="${state.feedStyle==='drag'?'active':''}" onclick="setFeedStyle('drag')">👆 Chạm & vuốt thả liên tục</button>
+    <button class="${state.feedStyle==='drag'?'active':''}" onclick="setFeedStyle('drag')">👆 Chạm &amp; vuốt thả liên tục</button>
     <button class="${state.feedStyle==='tap'?'active':''}" onclick="setFeedStyle('tap')">👇 Chỉ chạm từng viên</button>
   </div>
   <h3>Phông nền bể cá (${backgrounds.length} mẫu)</h3>
@@ -805,8 +1007,7 @@ function openSettings(){
     <strong>${b.name}</strong>
     <span class="muted">${b.desc}</span>
     <button class="${state.background===b.id?'primary':''}" onclick="setBackground('${b.id}')">${state.background===b.id?'Đang dùng':'Chọn nền'}</button>
-  </div>`).join('')}</div>
-`;
+  </div>`).join('')}</div>`;
   openModal('⚙️ Cài đặt',html);
 }
 function setFeedStyle(v){state.feedStyle=v;save();openSettings()}
@@ -814,37 +1015,101 @@ function setBackground(v){state.background=v;applyBackground();save();openSettin
 function flipAscii(str){const map={'>':'<','<':'>','(':')',')':'(','[':']',']':'[','{':'}','}':'{','/':'\\','\\':'/'};return str.split('').reverse().map(ch=>map[ch]||ch).join('')}
 function mouthArt(art,open){if(!open)return art;let chars=art.split('');let i=chars.length-1;if(chars[i]==='>')chars[i]=['0','<','3'][Math.floor(frame/5)%3];else if(chars[i]==='<')chars[i]='0';return chars.join('')}
 
+function drawSegmentedFish(f,art,curPx,baseCol){
+  let isRainbow=f.type==='rainbow_fin';
+  let useMulti=f.type==='aqua_twin'||f.type==='prism_seg'||isRainbow;
+  if(!useMulti){
+    ctx.fillStyle=baseCol;
+    ctx.shadowColor=baseCol;
+    ctx.shadowBlur=12;
+    ctx.fillText(art,0,0);
+    return;
+  }
+  let chars=art.split('');
+  let segs=f.segColors&&f.segColors.length?f.segColors:[baseCol];
+  let totalW=ctx.measureText(art).width;
+  let startX=-totalW/2;
+  chars.forEach((ch,idx)=>{
+    let cw=ctx.measureText(ch).width;
+    let col;
+    if(isRainbow){
+      col=rainbowPalette[Math.floor((frame*0.18+idx*1.4)%rainbowPalette.length)];
+    }else{
+      col=segs[idx%segs.length]||baseCol;
+    }
+    ctx.fillStyle=col;
+    ctx.shadowColor=col;
+    ctx.shadowBlur=11;
+    ctx.fillText(ch,startX+cw/2,0);
+    startX+=cw;
+  });
+}
+
 function draw(){
   frame++;
   ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  let followed=state.fishes.find(f=>f.id===followedFishId);
+  ctx.save();
+  if(followed){
+    let zoom=1.85;
+    let cx=canvas.width/2;
+    let cy=canvas.height/2;
+    ctx.translate(cx,cy);
+    ctx.scale(zoom,zoom);
+    ctx.translate(-followed.x,-followed.y);
+  }
+
   drawDecor();
   updateEggs();
+  updateBalls();
   updateFishSocial();
 
+  let bottomPelletY=canvas.height-8;
   ctx.shadowBlur=7;
   ctx.font='bold 15px monospace';
   for(let i=pellets.length-1;i>=0;i--){
     let p=pellets[i];
-    p.y=Math.min(canvas.height-16,p.y+p.vy);
+    if(p.y<bottomPelletY){
+      p.y=Math.min(bottomPelletY,p.y+p.vy);
+    }else{
+      p.y=bottomPelletY;
+    }
     p.life++;
     ctx.fillStyle='#ffe45c';
     ctx.shadowColor='#ffe45c';
     ctx.fillText('·',p.x,p.y);
-    if(p.y>=canvas.height-16||p.life>900)pellets.splice(i,1);
+    if(p.life>1400)pellets.splice(i,1);
   }
 
+  let balls=state.balls||[];
   state.fishes.forEach(f=>{
     let s=fishType(f.type);
     let col=f.color||s.color;
     if(f.eat>0)f.eat--;
     if(f.sayTimer>0)f.sayTimer--;
 
+    if(frame%60===0){
+      if((f.fullness||0)>0){
+        f.fullness=Math.max(0,(f.fullness||0)-1.4);
+        if(f.digesting && f.fullness<=25){
+          f.digesting=false;
+        }
+      }
+      if(!f.playingBall && (f.joy||0)>0){
+        f.joy=Math.max(0,(f.joy||0)-0.7);
+      }
+    }
+
+    let isBored=(f.joy||0)<=25;
+    let canEat=!(f.digesting) && !isBored;
+
     if(f.panic>0){
       f.panic--;
       f.vx*=.97;
       f.vy*=.97;
-    }else{
-      let near=-1,dist=230;
+    }else if(canEat && pellets.length>0){
+      let near=-1,dist=240;
       pellets.forEach((p,i)=>{
         let d=Math.hypot(p.x-f.x,p.y-f.y);
         if(d<dist){dist=d;near=i;}
@@ -857,17 +1122,51 @@ function draw(){
         if(dist<eatRadius){
           f.exp+=p.exp||1;
           f.growthPx=Math.min(MAX_EXTRA_SIZE,(f.growthPx||0)+(p.growPx||1));
+          f.fullness=(f.fullness||0)+(p.fullGain||25);
+          if(f.fullness>=100){
+            f.fullness=100;
+            f.digesting=true;
+            fishSay(f,'no qua',false,90);
+          }else{
+            fishSay(f,'mm',false,70);
+          }
           f.eat=28;
-          fishSay(f,'mm',false,70);
           playFishEatSound();
           pellets.splice(near,1);
-          for(let j=0;j<3;j++)bubbles.push({x:f.x+Math.random()*12,y:f.y,a:1});
+          for(let j=0;j<3;j++)bubbles.push({x:f.x+Math.random()*12,y:f.y,r:2.2,vy:-0.7,a:1});
         }
-      }else{
-        let speed=.6+stage(f.exp,f)*.11;
-        f.vx+=(Math.sign(f.vx||1)*speed-f.vx)*.025;
-        f.vy+=(Math.sin(frame*.028+f.phase)*.28-f.vy)*.04;
       }
+    }else if(balls.length>0 && (f.joy||0)<100 && ((f.joy||0)<=35 || f.playingBall)){
+      f.playingBall=true;
+      let targetBall=balls[0];
+      let bestD=Infinity;
+      balls.forEach(b=>{
+        let d=Math.hypot(b.x-f.x,b.y-f.y);
+        if(d<bestD){bestD=d;targetBall=b;}
+      });
+      let ang=Math.atan2(targetBall.y-f.y,targetBall.x-f.x);
+      f.vx+=(Math.cos(ang)*1.55-f.vx)*0.06;
+      f.vy+=(Math.sin(ang)*1.55-f.vy)*0.06;
+      let hitDist=fishSizePx(f)*0.65+targetBall.r;
+      if(bestD<hitDist && targetBall.hitCooldown<=0){
+        targetBall.hitCooldown=32;
+        targetBall.vx=(f.vx||1.2)*1.65+(Math.random()-0.5)*0.8;
+        targetBall.vy=-1.45+(Math.random()-0.5)*0.8;
+        f.vx*=-0.75;
+        f.vy=-0.8;
+        f.joy=Math.min(100,(f.joy||0)+18);
+        playBallBounceSound();
+        fishSay(f,':3',true,75);
+        if(f.joy>=100){
+          f.joy=100;
+          f.playingBall=false;
+        }
+      }
+    }else{
+      if((f.joy||0)<=0)f.playingBall=false;
+      let speed=.6+stage(f.exp,f)*.11;
+      f.vx+=(Math.sign(f.vx||1)*speed-f.vx)*.025;
+      f.vy+=(Math.sin(frame*.028+f.phase)*.28-f.vy)*.04;
     }
 
     if(dragFish?.fish!==f){
@@ -889,15 +1188,11 @@ function draw(){
     ctx.font=`bold ${curPx}px monospace`;
     ctx.textAlign='center';
     ctx.textBaseline='middle';
-    ctx.fillStyle=col;
-    ctx.shadowColor=col;
-    ctx.shadowBlur=12;
     let art=mouthArt(s.art,f.eat>0);
     if(f.vx<0)art=flipAscii(art);
-    ctx.fillText(art,0,0);
+    drawSegmentedFish(f,art,curPx,col);
     ctx.restore();
 
-    // Cá định kỳ thở ra bong bóng nhỏ từ miệng
     if(frame % 55 === 0 && Math.random() < 0.28){
       let dir=f.vx>=0?1:-1;
       let mouthX=f.x+dir*(curPx*0.52);
@@ -936,6 +1231,9 @@ function draw(){
     ctx.restore();
     if(b.a<=0 || b.y<8)bubbles.splice(i,1);
   }
+
+  ctx.restore();
+
   if(frame%900===0)save();
   requestAnimationFrame(draw);
 }
