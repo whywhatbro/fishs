@@ -8,16 +8,13 @@
 *{box-sizing:border-box}html,body{overscroll-behavior:none}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#10264a,#050914 65%);color:#eaf6ff;font:14px system-ui,Arial;padding:12px;display:flex;justify-content:center}button,input{font:inherit}button{border:1px solid #3b5879;background:#1a2a44;color:#f4fbff;padding:10px;border-radius:11px;font-weight:700;cursor:pointer}button:active{transform:scale(.97)}button.primary{border-color:#00cfe8;background:#07516a}button.danger{border-color:#a84970;background:#54243c}.app{width:100%;max-width:760px;display:flex;flex-direction:column;gap:10px}.header,.panel,.toolbar{background:#0d182bdf;border:1px solid var(--line);border-radius:15px;padding:11px}.header{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.brand{font-size:17px;font-weight:900;color:var(--cyan);letter-spacing:.5px}.stats{display:flex;gap:12px;flex-wrap:wrap;font-weight:800}.gold{color:var(--gold)}.food{color:var(--green)}.tank{height:min(54vh,440px);min-height:300px;border:2px solid #164b77;border-radius:17px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 0%,#10345a,#06172c 70%,#04101e);box-shadow:inset 0 0 45px #008cff22;touch-action:none;user-select:none;-webkit-user-select:none}canvas{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}.toast{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#07182bea;border:1px solid var(--cyan);border-radius:22px;padding:8px 13px;opacity:0;pointer-events:none;transition:.2s;z-index:5;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}.toast.show{opacity:1}.toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.toolbar button{min-height:44px;padding:7px 3px;font-size:12px;line-height:1.15}.hint{color:var(--muted);font-size:12px;text-align:center}.modal{display:none;position:fixed;inset:0;background:#020711d9;z-index:20;align-items:center;justify-content:center;padding:12px}.modal.open{display:flex}.dialog{width:100%;max-width:650px;max-height:88vh;overflow:auto;background:#0c192d;border:1px solid #2e5278;border-radius:18px;padding:14px;box-shadow:0 15px 60px #000b}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.dialog h2{font-size:18px;margin:0;color:var(--cyan)}.close{padding:6px 11px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tabs button{flex:1;min-width:90px}.tabs button.active{background:#07516a;border-color:var(--cyan)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item{border:1px solid #29415f;border-radius:13px;padding:10px;background:#111f35;display:flex;flex-direction:column;gap:7px;min-width:0}.fish-art{height:64px;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:900;text-shadow:0 0 12px currentColor;white-space:nowrap;overflow:hidden}.item strong{font-size:14px}.muted{color:var(--muted);font-size:12px}.item button{width:100%}.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.fish-list{display:flex;flex-direction:column;gap:8px}.fish-row{display:grid;grid-template-columns:60px 1fr auto;gap:9px;align-items:center;background:#111f35;border:1px solid #29415f;border-radius:12px;padding:8px}.fish-row .fish-art{height:48px;font-size:18px}.fish-row button{padding:8px}.field{width:100%;padding:11px;border-radius:10px;background:#071426;color:white;border:1px solid #34516f}.empty{text-align:center;color:var(--muted);padding:24px}.rank{display:grid;grid-template-columns:35px 1fr auto;gap:8px;padding:10px;border-bottom:1px solid #263b56;align-items:center}.rank:first-child{color:var(--gold)}.notice{background:#122943;border:1px solid #315579;border-radius:10px;padding:10px;color:#c5ddf6;font-size:12px;line-height:1.5}.online{color:var(--green)}@media(max-width:430px){body{padding:7px}.toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}.toolbar button{font-size:11px;min-height:43px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{font-size:12px;gap:8px}.tank{min-height:290px}.fish-row{grid-template-columns:48px 1fr auto}}
 </style>
 </head><body><main class="app">
-<header class="header"><div><div class="brand">✦ NEON AQUARIUM</div><div class="muted" id="player-label">Bể cá cá nhân · Offline</div></div><div class="stats"><span class="gold">🪙 <b id="coins">250</b></span><span class="food">🍤 <b id="foodCount">20</b></span><span>🐟 <b id="fishCount">0</b>/30</span></div></header>
+<header class="header"><div><div class="brand">✦ NEON AQUARIUM</div><div class="muted" id="player-label">Bể cá cá nhân</div></div><div class="stats"><span class="gold">🪙 <b id="coins">250</b></span><span class="food">🍤 <b id="foodCount">20</b></span><span>🐟 <b id="fishCount">0</b>/30</span></div></header>
 <section class="tank" id="tankBox"><div class="toast" id="toast"></div><canvas id="tankCanvas"></canvas></section>
 <section class="toolbar"><button onclick="openShop('fish')">🐠 Shop cá</button><button onclick="openShop('food')">🍤 Shop thức ăn</button><button onclick="openSell()">💰 Bán cá</button><button onclick="toggleFeed()" id="feedBtn">🫳 Cho cá ăn</button><button onclick="openInventory()">🎒 Cá của tôi</button><button onclick="openSettings()">⚙️ Cài đặt</button></section>
 <div class="hint" id="hintText">Chạm cá để chọc · Kéo cá mượt mà · Bật cho ăn rồi chạm hoặc vuốt thả mồi</div>
 </main>
 <div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><h2 id="modalTitle">Shop</h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
 <script>
-// Firebase: điền cấu hình dự án của bạn để bật Google Login và đồng bộ tài khoản.
-const FIREBASE_CONFIG={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT_ID",appId:"YOUR_APP_ID"};
-const firebaseReady=FIREBASE_CONFIG.apiKey!=="YOUR_API_KEY";
 const species=[
 {id:'guppy',name:'Cá Neon Xanh',art:'><(((°>',color:'#42e8ff',price:35,value:22,rarity:'Thường'},
 {id:'goldfish',name:'Cá Hổ Phách',art:'><(((°>',color:'#ffb52e',price:55,value:35,rarity:'Thường'},
@@ -49,6 +46,127 @@ const MAX_EXTRA_SIZE=24; // Cá lớn đạt tới ~30px, chênh lệch rõ rệ
 let state={coins:250,foodCount:20,foodType:'basic',fishes:[],eggs:[],lastSaved:Date.now(),playerName:'Người chơi',playerId:'',background:'deep',feedStyle:'drag'};
 let feedMode=false,pellets=[],bubbles=[],decor=[],particles=[],frame=0,dragFish=null,lastFeedAt=0,lastFeedPos=null,globalChatCooldown=0;
 const canvas=document.getElementById('tankCanvas'),ctx=canvas.getContext('2d');
+let soundEnabled=true;
+let audioCtx=null;
+function ensureAudio(){
+  if(!soundEnabled)return null;
+  if(!audioCtx){
+    let Ctx=window.AudioContext||window.webkitAudioContext;
+    if(Ctx)audioCtx=new Ctx();
+  }
+  if(audioCtx && audioCtx.state==='suspended'){
+    audioCtx.resume().catch(()=>{});
+  }
+  return audioCtx;
+}
+function playBubbleSound(pitchMul=1){
+  let ctxA=ensureAudio();
+  if(!ctxA)return;
+  let now=ctxA.currentTime;
+  let osc=ctxA.createOscillator();
+  let gain=ctxA.createGain();
+  osc.type='sine';
+  let base=(320+Math.random()*240)*pitchMul;
+  osc.frequency.setValueAtTime(base,now);
+  osc.frequency.exponentialRampToValueAtTime(base*2.15,now+0.09);
+  gain.gain.setValueAtTime(0.001,now);
+  gain.gain.linearRampToValueAtTime(0.09,now+0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0008,now+0.1);
+  osc.connect(gain);
+  gain.connect(ctxA.destination);
+  osc.start(now);
+  osc.stop(now+0.11);
+}
+function playFishEatSound(){
+  let ctxA=ensureAudio();
+  if(!ctxA)return;
+  let now=ctxA.currentTime;
+  let osc=ctxA.createOscillator();
+  let gain=ctxA.createGain();
+  osc.type='triangle';
+  osc.frequency.setValueAtTime(240,now);
+  osc.frequency.exponentialRampToValueAtTime(520,now+0.06);
+  gain.gain.setValueAtTime(0.08,now);
+  gain.gain.exponentialRampToValueAtTime(0.001,now+0.075);
+  osc.connect(gain);
+  gain.connect(ctxA.destination);
+  osc.start(now);
+  osc.stop(now+0.08);
+}
+function playFishPokeSound(isBaby=false){
+  let ctxA=ensureAudio();
+  if(!ctxA)return;
+  let now=ctxA.currentTime;
+  let osc=ctxA.createOscillator();
+  let gain=ctxA.createGain();
+  osc.type='sine';
+  let startF=isBaby?620:380;
+  let endF=isBaby?980:620;
+  osc.frequency.setValueAtTime(startF,now);
+  osc.frequency.exponentialRampToValueAtTime(endF,now+0.08);
+  gain.gain.setValueAtTime(0.07,now);
+  gain.gain.exponentialRampToValueAtTime(0.001,now+0.09);
+  osc.connect(gain);
+  gain.connect(ctxA.destination);
+  osc.start(now);
+  osc.stop(now+0.095);
+}
+function playDropFoodSound(){
+  let ctxA=ensureAudio();
+  if(!ctxA)return;
+  let now=ctxA.currentTime;
+  let osc=ctxA.createOscillator();
+  let gain=ctxA.createGain();
+  osc.type='sine';
+  osc.frequency.setValueAtTime(520,now);
+  osc.frequency.exponentialRampToValueAtTime(290,now+0.05);
+  gain.gain.setValueAtTime(0.05,now);
+  gain.gain.exponentialRampToValueAtTime(0.001,now+0.055);
+  osc.connect(gain);
+  gain.connect(ctxA.destination);
+  osc.start(now);
+  osc.stop(now+0.06);
+}
+function playHatchSound(){
+  let ctxA=ensureAudio();
+  if(!ctxA)return;
+  let notes=[440,587.33,783.99];
+  notes.forEach((freq,idx)=>{
+    let now=ctxA.currentTime+idx*0.07;
+    let osc=ctxA.createOscillator();
+    let gain=ctxA.createGain();
+    osc.type='triangle';
+    osc.frequency.setValueAtTime(freq,now);
+    gain.gain.setValueAtTime(0.08,now);
+    gain.gain.exponentialRampToValueAtTime(0.001,now+0.14);
+    osc.connect(gain);
+    gain.connect(ctxA.destination);
+    osc.start(now);
+    osc.stop(now+0.15);
+  });
+}
+function playUiChime(good=true){
+  let ctxA=ensureAudio();
+  if(!ctxA)return;
+  let now=ctxA.currentTime;
+  let osc=ctxA.createOscillator();
+  let gain=ctxA.createGain();
+  osc.type='sine';
+  osc.frequency.setValueAtTime(good?523.25:260,now);
+  osc.frequency.exponentialRampToValueAtTime(good?783.99:180,now+0.1);
+  gain.gain.setValueAtTime(0.06,now);
+  gain.gain.exponentialRampToValueAtTime(0.001,now+0.11);
+  osc.connect(gain);
+  gain.connect(ctxA.destination);
+  osc.start(now);
+  osc.stop(now+0.12);
+}
+function toggleSound(){
+  soundEnabled=!soundEnabled;
+  if(soundEnabled){ensureAudio();playUiChime(true);}
+  toast(soundEnabled?'Đã bật âm thanh bể cá':'Đã tắt âm thanh');
+  openSettings();
+}
 
 function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.remove('show'),2600)}
 function fishType(id){return species.find(s=>s.id===id)||species[0]}
@@ -112,7 +230,7 @@ function makeEgg(type){
 }
 
 function stageName(f){return 'Cấp '+(stage(f.exp,f)+1)}
-function save(){state.lastSaved=Date.now();try{localStorage.setItem('neon_aquarium_v3',JSON.stringify(state))}catch(e){}ui();if(firebaseReady&&window.firebase&&firebase.auth&&firebase.auth().currentUser)syncPlayer()}
+function save(){state.lastSaved=Date.now();try{localStorage.setItem('neon_aquarium_v3',JSON.stringify(state))}catch(e){}ui();}
 function ui(){
   document.getElementById('coins').textContent=state.coins;
   document.getElementById('foodCount').textContent=state.foodCount;
@@ -154,7 +272,6 @@ function load(){
       }
     }
   }catch(e){}
-  if(!state.playerId)state.playerId='NA-'+Math.random().toString(36).slice(2,8).toUpperCase();
   if(!state.fishes.length && !state.eggs.length){
     state.fishes=[
       makeFish('guppy',10,{growthPx:20}),
@@ -255,6 +372,7 @@ function buySpecies(id){
   if(totalOccupants()>=30)return toast('Bể đã đủ 30 sinh vật/trứng!');
   if(state.coins<s.price)return toast('Không đủ xu!');
   state.coins-=s.price;
+  playUiChime(true);
   let egg=makeEgg(id);
   state.eggs.push(egg);
   save();
@@ -262,10 +380,10 @@ function buySpecies(id){
   openShop('fish');
 }
 
-function buyFood(id){let f=foods.find(x=>x.id===id);if(state.coins<f.price)return toast('Không đủ xu!');state.coins-=f.price;state.foodCount+=f.amount;state.foodType=id;save();toast('Đã mua '+f.name+'!');openShop('food')}
+function buyFood(id){let f=foods.find(x=>x.id===id);if(state.coins<f.price)return toast('Không đủ xu!');state.coins-=f.price;playUiChime(true);state.foodCount+=f.amount;state.foodType=id;save();toast('Đã mua '+f.name+'!');openShop('food')}
 function sellPrice(f){return Math.round((fishType(f.type).value+(f.growthPx||0)*4+f.exp*3)*(1+stage(f.exp,f)*.08))}
 function openSell(){let html=state.fishes.length?`<div class="notice">Chọn đúng con cá muốn bán. Cá càng lớn & nhiều EXP càng có giá.</div><div class="fish-list" style="margin-top:10px">${state.fishes.map(f=>{let s=fishType(f.type);let sz=Math.round(fishSizePx(f));return `<div class="fish-row"><div class="fish-art" style="color:${f.color||s.color}">${s.art}</div><div><strong>${s.name}</strong><div class="muted">${stageName(f)} · Size ~${sz}px · ${f.exp} EXP</div><b class="gold">🪙 ${sellPrice(f)}</b></div><button class="danger" onclick="sellFish('${f.id}')">Bán</button></div>`}).join('')}</div>`:'<div class="empty">Bể chưa có cá trưởng thành để bán.</div>';openModal('💰 Chọn cá để bán',html)}
-function sellFish(id){if(state.fishes.length<=1 && !(state.eggs&&state.eggs.length))return toast('Hãy giữ lại ít nhất một con cá hoặc quả trứng!');let i=state.fishes.findIndex(f=>f.id===id);if(i<0)return;let f=state.fishes[i],price=sellPrice(f),name=fishType(f.type).name;state.fishes.splice(i,1);state.coins+=price;save();toast(`Đã bán ${name}, nhận ${price} xu`);openSell()}
+function sellFish(id){if(state.fishes.length<=1 && !(state.eggs&&state.eggs.length))return toast('Hãy giữ lại ít nhất một con cá hoặc quả trứng!');let i=state.fishes.findIndex(f=>f.id===id);if(i<0)return;let f=state.fishes[i],price=sellPrice(f),name=fishType(f.type).name;state.fishes.splice(i,1);state.coins+=price;playUiChime(true);save();toast(`Đã bán ${name}, nhận ${price} xu`);openSell()}
 
 function openInventory(){
   let eggRows=(state.eggs||[]).map(eg=>{
@@ -292,6 +410,7 @@ function dropFood(x,y){
   }
   let food=foods.find(f=>f.id===state.foodType)||foods[0];
   state.foodCount--;
+  playDropFoodSound();
   pellets.push({
     x:Math.max(10,Math.min(canvas.width-10,x)),
     y:Math.max(10,Math.min(canvas.height-14,y)),
@@ -310,6 +429,7 @@ canvas.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 
 canvas.addEventListener('pointerdown',e=>{
   e.preventDefault();
+  ensureAudio();
   canvas.setPointerCapture(e.pointerId);
   let p=point(e);
   if(feedMode){
@@ -326,10 +446,38 @@ canvas.addEventListener('pointerdown',e=>{
   if(hit){
     dragFish={fish:hit,pointer:e.pointerId,offsetX:hit.x-p.x,offsetY:hit.y-p.y,moved:false,vx:0,vy:0};
     hit.panic=18;
+    let isBaby=fishSizePx(hit)<=BABY_SIZE+2;
+    playFishPokeSound(isBaby);
+    // Cá giật mình thở ra bong bóng
+    let dir=hit.vx>=0?1:-1;
+    let mouthX=hit.x+dir*(fishSizePx(hit)*0.55);
+    for(let k=0;k<3;k++){
+      bubbles.push({
+        x:mouthX+dir*(k*4),
+        y:hit.y+(Math.random()*6-3),
+        r:2.2+Math.random()*2.2,
+        vx:dir*(0.3+Math.random()*0.4),
+        vy:-0.75-Math.random()*0.45,
+        a:1
+      });
+    }
     if(hit.sayTimer<=0 && Math.random()<0.45){
       const dragMoods=[{t:':(',r:true},{t:'>:(',r:true},{t:':3',r:true}];
       let m=dragMoods[Math.floor(Math.random()*dragMoods.length)];
       fishSay(hit,m.t,m.r,95);
+    }
+  }else{
+    // Nhấn vào vùng nước bể cá -> tạo bong bóng tại chỗ nhấn
+    playBubbleSound(0.9+Math.random()*0.35);
+    for(let k=0;k<5;k++){
+      bubbles.push({
+        x:p.x+(Math.random()*16-8),
+        y:p.y+(Math.random()*12-6),
+        r:2+Math.random()*3,
+        vx:(Math.random()-0.5)*0.6,
+        vy:-0.65-Math.random()*0.6,
+        a:0.95
+      });
     }
   }
 });
@@ -445,6 +593,7 @@ function updateEggs(){
         growthPx:0
       });
       fishSay(baby,':3',true,110);
+      playHatchSound();
       state.fishes.push(baby);
       for(let j=0;j<6;j++){
         bubbles.push({x:eg.x+(Math.random()*14-7),y:eg.y+(Math.random()*10-5),a:1});
@@ -642,7 +791,9 @@ function drawSpeech(f,color){
 }
 
 function openSettings(){
-  let html=`<div class="notice">Tùy chỉnh cách cho ăn, phông nền và tài khoản. Chế độ offline luôn chơi được, không cần mạng.</div>
+  let html=`<div class="notice">Tùy chỉnh âm thanh, cách cho ăn và phông nền bể cá.</div>
+  <h3>Âm thanh</h3>
+  <button class="${soundEnabled?'primary':''}" style="width:100%" onclick="toggleSound()">${soundEnabled?'🔊 Âm thanh: Đang bật (nhấn để tắt)':'🔇 Âm thanh: Đang tắt (nhấn để bật)'}</button>
   <h3>Cách thả thức ăn</h3>
   <div class="tabs">
     <button class="${state.feedStyle==='drag'?'active':''}" onclick="setFeedStyle('drag')">👆 Chạm & vuốt thả liên tục</button>
@@ -655,15 +806,11 @@ function openSettings(){
     <span class="muted">${b.desc}</span>
     <button class="${state.background===b.id?'primary':''}" onclick="setBackground('${b.id}')">${state.background===b.id?'Đang dùng':'Chọn nền'}</button>
   </div>`).join('')}</div>
-  <h3>Google và tài khoản</h3>
-  <div class="notice">ID người chơi offline: <b>${state.playerId}</b><br>Google Login và đồng bộ online cần Firebase Config riêng.</div>
-  <button class="primary" style="width:100%;margin-top:8px" onclick="googleLogin()">🔐 Đăng nhập bằng Google</button>`;
+`;
   openModal('⚙️ Cài đặt',html);
 }
 function setFeedStyle(v){state.feedStyle=v;save();openSettings()}
 function setBackground(v){state.background=v;applyBackground();save();openSettings()}
-async function googleLogin(){if(!firebaseReady)return toast('Cần cấu hình Firebase trong file trước!');try{let provider=new firebase.auth.GoogleAuthProvider();let result=await firebase.auth().signInWithPopup(provider);let user=result.user;state.playerName=user.displayName||'Người chơi';state.playerId=user.uid;document.getElementById('player-label').textContent=state.playerName+' · Online';await syncPlayer();toast('Đã đăng nhập Google!');openSettings()}catch(e){toast('Đăng nhập chưa thành công: '+e.message)}}
-async function syncPlayer(){try{let u=firebase.auth().currentUser;if(!u)return;await firebase.firestore().collection('players').doc(u.uid).set({name:state.playerName,playerId:u.uid,coins:state.coins,fishCount:state.fishes.length,background:state.background,tank:state.fishes.map(f=>({type:f.type,exp:f.exp,color:f.color,growthPx:f.growthPx||0})),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}catch(e){}}
 function flipAscii(str){const map={'>':'<','<':'>','(':')',')':'(','[':']',']':'[','{':'}','}':'{','/':'\\','\\':'/'};return str.split('').reverse().map(ch=>map[ch]||ch).join('')}
 function mouthArt(art,open){if(!open)return art;let chars=art.split('');let i=chars.length-1;if(chars[i]==='>')chars[i]=['0','<','3'][Math.floor(frame/5)%3];else if(chars[i]==='<')chars[i]='0';return chars.join('')}
 
@@ -712,6 +859,7 @@ function draw(){
           f.growthPx=Math.min(MAX_EXTRA_SIZE,(f.growthPx||0)+(p.growPx||1));
           f.eat=28;
           fishSay(f,'mm',false,70);
+          playFishEatSound();
           pellets.splice(near,1);
           for(let j=0;j<3;j++)bubbles.push({x:f.x+Math.random()*12,y:f.y,a:1});
         }
@@ -749,22 +897,48 @@ function draw(){
     ctx.fillText(art,0,0);
     ctx.restore();
 
+    // Cá định kỳ thở ra bong bóng nhỏ từ miệng
+    if(frame % 55 === 0 && Math.random() < 0.28){
+      let dir=f.vx>=0?1:-1;
+      let mouthX=f.x+dir*(curPx*0.52);
+      bubbles.push({
+        x:mouthX,
+        y:f.y-1,
+        r:1.8+Math.min(2.6,curPx*0.07),
+        vx:dir*0.25,
+        vy:-0.65-Math.random()*0.35,
+        a:0.85
+      });
+      if(Math.hypot(f.x-canvas.width/2,f.y-canvas.height/2)<160 && Math.random()<0.25){
+        playBubbleSound(1.15);
+      }
+    }
+
     drawSpeech(f,col);
   });
 
   ctx.shadowBlur=0;
   for(let i=bubbles.length-1;i>=0;i--){
     let b=bubbles[i];
-    b.y-=.7;
-    b.a-=.015;
-    ctx.fillStyle=`rgba(190,240,255,${Math.max(0,b.a)})`;
-    ctx.fillText('o',b.x,b.y);
-    if(b.a<=0)bubbles.splice(i,1);
+    b.x+=(b.vx||0)+Math.sin(frame*0.08+i)*0.25;
+    b.y+=(b.vy||-0.7);
+    b.a-=.014;
+    let alpha=Math.max(0,b.a);
+    let rad=b.r||2.5;
+    ctx.save();
+    ctx.strokeStyle=`rgba(170,242,255,${alpha})`;
+    ctx.fillStyle=`rgba(140,225,255,${alpha*0.22})`;
+    ctx.lineWidth=1.2;
+    ctx.beginPath();
+    ctx.arc(b.x,b.y,rad,0,Math.PI*2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+    if(b.a<=0 || b.y<8)bubbles.splice(i,1);
   }
   if(frame%900===0)save();
   requestAnimationFrame(draw);
 }
 
-if(firebaseReady){let a=document.createElement('script');a.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';a.onload=()=>{let b=document.createElement('script');b.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js';b.onload=()=>{let c=document.createElement('script');c.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';c.onload=()=>{firebase.initializeApp(FIREBASE_CONFIG)};document.head.appendChild(c)};document.head.appendChild(b)};document.head.appendChild(a)}
 window.addEventListener('beforeunload',save);resize();load();draw();
 </script></body></html>
